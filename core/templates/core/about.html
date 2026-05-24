@@ -1,0 +1,138 @@
+{% extends 'core/base.html' %}
+{% block title %}About Us - ZynoveX{% endblock %}
+{% block nav_about %}active{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container" data-aos="fade-up">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'core:index' %}">Home</a></li>
+                <li class="breadcrumb-item active">About Us</li>
+            </ol>
+        </nav>
+        <div class="section-badge">Who We Are</div>
+        <h1 class="section-title">About <span>ZynoveX</span></h1>
+        <p style="color:var(--text-muted); max-width:600px; margin:0 auto; font-size:1.05rem;">
+            A passionate team of developers, designers, and strategists dedicated to building exceptional digital experiences.
+        </p>
+    </div>
+</div>
+
+<!-- STORY SECTION -->
+<section class="section-pad">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="section-badge">Our Story</div>
+                <h2 class="section-title">Building the <span>Web of Tomorrow</span></h2>
+                <p style="color:var(--text-muted); line-height:1.8; margin-bottom:20px;">
+                    ZynoveX was founded with a single mission: to make world-class web development accessible to every business, from startups to enterprises. We believe great technology should be beautiful, fast, and user-friendly.
+                </p>
+                <p style="color:var(--text-muted); line-height:1.8; margin-bottom:28px;">
+                    Our team combines technical expertise with creative thinking to deliver digital products that not only look stunning but also perform exceptionally. Every line of code we write is crafted with purpose.
+                </p>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="card-zyno text-center" style="padding:20px;">
+                            <div style="font-size:2rem; font-weight:800; color:var(--primary);">50+</div>
+                            <div style="color:var(--text-muted); font-size:0.875rem;">Projects Completed</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card-zyno text-center" style="padding:20px;">
+                            <div style="font-size:2rem; font-weight:800; color:var(--secondary);">30+</div>
+                            <div style="color:var(--text-muted); font-size:0.875rem;">Happy Clients</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card-zyno text-center" style="padding:20px;">
+                            <div style="font-size:2rem; font-weight:800; color:#63e6be;">5+</div>
+                            <div style="color:var(--text-muted); font-size:0.875rem;">Years Experience</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card-zyno text-center" style="padding:20px;">
+                            <div style="font-size:2rem; font-weight:800; color:#ffd43b;">24/7</div>
+                            <div style="color:var(--text-muted); font-size:0.875rem;">Client Support</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-left">
+                <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:20px; padding:36px;">
+                    <h4 style="color:#fff; font-weight:700; margin-bottom:24px;"><i class="fas fa-bullseye me-2" style="color:var(--primary);"></i>Our Values</h4>
+                    {% for val in "1234" %}
+                    <div style="display:flex; gap:16px; margin-bottom:22px; {% if not forloop.last %}padding-bottom:22px; border-bottom:1px solid var(--border);{% endif %}">
+                        <div style="width:40px; height:40px; border-radius:10px; background:rgba(108,99,255,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                            {% if forloop.counter == 1 %}<i class="fas fa-gem" style="color:var(--primary);"></i>
+                            {% elif forloop.counter == 2 %}<i class="fas fa-bolt" style="color:#ffd43b;"></i>
+                            {% elif forloop.counter == 3 %}<i class="fas fa-users" style="color:#63e6be;"></i>
+                            {% else %}<i class="fas fa-shield-alt" style="color:var(--secondary);"></i>{% endif %}
+                        </div>
+                        <div>
+                            {% if forloop.counter == 1 %}
+                            <div style="color:#fff; font-weight:600; margin-bottom:4px;">Quality First</div>
+                            <div style="color:var(--text-muted); font-size:0.875rem;">We never compromise on quality. Every project gets our absolute best effort.</div>
+                            {% elif forloop.counter == 2 %}
+                            <div style="color:#fff; font-weight:600; margin-bottom:4px;">Fast Delivery</div>
+                            <div style="color:var(--text-muted); font-size:0.875rem;">We respect your time. Projects are delivered on schedule without cutting corners.</div>
+                            {% elif forloop.counter == 3 %}
+                            <div style="color:#fff; font-weight:600; margin-bottom:4px;">Client-Centric</div>
+                            <div style="color:var(--text-muted); font-size:0.875rem;">Your success is our success. We stay with you long after launch day.</div>
+                            {% else %}
+                            <div style="color:#fff; font-weight:600; margin-bottom:4px;">Transparent Process</div>
+                            <div style="color:var(--text-muted); font-size:0.875rem;">Clear communication, honest pricing, and no hidden surprises.</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM SECTION -->
+{% if team %}
+<section class="section-pad" style="background:var(--dark2);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <div class="section-badge">The People</div>
+            <h2 class="section-title">Meet Our <span>Team</span></h2>
+            <p class="section-subtitle">The talented minds behind ZynoveX</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            {% for member in team %}
+            <div class="col-lg-3 col-md-6 col-sm-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+                <a href="{% url 'core:team_detail' member.pk %}" style="text-decoration:none;">
+                    <div class="card-zyno text-center">
+                        <div style="width:80px; height:80px; border-radius:50%; margin:0 auto 16px; overflow:hidden; border:3px solid var(--primary); background:rgba(108,99,255,0.1); display:flex; align-items:center; justify-content:center;">
+                            {% if member.image %}<img src="{{ member.image.url }}" alt="{{ member.name }}" style="width:100%;height:100%;object-fit:cover;">
+                            {% else %}<i class="fas fa-user" style="font-size:1.8rem; color:var(--primary);"></i>{% endif %}
+                        </div>
+                        <h6 style="color:#fff; font-weight:600; margin-bottom:4px;">{{ member.name }}</h6>
+                        <div class="tag" style="margin-bottom:10px;">{{ member.role }}</div>
+                        <div style="color:var(--primary); font-size:0.85rem; font-weight:600;">View Profile →</div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA -->
+<section class="section-pad" style="background:linear-gradient(135deg,rgba(108,99,255,0.1) 0%,rgba(255,101,132,0.08) 100%); border-top:1px solid var(--border);">
+    <div class="container text-center" data-aos="zoom-in">
+        <h2 class="section-title">Let's <span>Work Together</span></h2>
+        <p class="section-subtitle mx-auto">Have a project in mind? We'd love to hear about it.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <a href="{% url 'core:contact' %}" class="btn-primary-zyno btn text-white"><i class="fas fa-envelope me-2"></i>Get in Touch</a>
+            <a href="{% url 'core:package' %}" class="btn-outline-zyno btn"><i class="fas fa-tags me-2"></i>View Packages</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

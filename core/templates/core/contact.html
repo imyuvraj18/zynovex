@@ -1,0 +1,160 @@
+{% extends 'core/base.html' %}
+{% block title %}Contact Us - ZynoveX{% endblock %}
+{% block nav_contact %}active{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container" data-aos="fade-up">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'core:index' %}">Home</a></li>
+                <li class="breadcrumb-item active">Contact</li>
+            </ol>
+        </nav>
+        <div class="section-badge">Get in Touch</div>
+        <h1 class="section-title">Let's <span>Talk!</span></h1>
+        <p style="color:var(--text-muted); max-width:600px; margin:0 auto;">
+            Have a project in mind? Questions about our services? We'd love to hear from you.
+        </p>
+    </div>
+</div>
+
+<section class="section-pad">
+    <div class="container">
+
+        <!-- TOP CONTACT CARDS ROW -->
+        <div class="row g-4 mb-5">
+            <!-- Email -->
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                <div class="card-zyno h-100 text-center" style="padding:32px 24px;">
+                    <div class="icon-box mx-auto">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h5 style="color:#fff; font-weight:700; margin-bottom:8px;">Email Us</h5>
+                    <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:12px;">Send us an email anytime. We reply within 24 hours.</p>
+                    <a href="mailto:gkyuvi018@gmail.com" style="color:var(--primary); font-weight:600; font-size:0.9rem; word-break:break-all; text-decoration:none;">
+                        gkyuvi018@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-zyno h-100 text-center" style="padding:32px 24px; border-color:rgba(37,211,102,0.4);">
+                    <div class="icon-box mx-auto" style="background:rgba(37,211,102,0.1); border-color:rgba(37,211,102,0.3);">
+                        <i class="fab fa-whatsapp" style="color:#25D366;"></i>
+                    </div>
+                    <h5 style="color:#fff; font-weight:700; margin-bottom:8px;">WhatsApp</h5>
+                    <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:12px;">Chat with us directly on WhatsApp for quick responses.</p>
+                    <a href="https://wa.me/94705514530" target="_blank" style="color:#25D366; font-weight:600; font-size:0.9rem; text-decoration:none;">
+                        +94 705 514 530
+                    </a>
+                </div>
+            </div>
+
+            <!-- Working Hours -->
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-zyno h-100 text-center" style="padding:32px 24px;">
+                    <div class="icon-box mx-auto">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h5 style="color:#fff; font-weight:700; margin-bottom:8px;">Working Hours</h5>
+                    <p style="color:var(--text-muted); font-size:0.875rem; line-height:1.8; margin-bottom:0;">
+                        Mon – Fri: 9AM – 6PM<br>
+                        Saturday: 10AM – 4PM<br>
+                        <span style="color:var(--primary); font-weight:600;">Emergency support: 24/7</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK WHATSAPP BUTTON -->
+        <div class="text-center mb-5" data-aos="fade-up">
+            <a href="https://wa.me/94705514530?text=Hi%20ZynoveX!%20I%20have%20a%20question."
+               target="_blank"
+               class="btn text-white"
+               style="background:#25D366; border-radius:30px; padding:14px 36px; font-weight:700; font-size:1rem; text-decoration:none; display:inline-block; box-shadow:0 6px 20px rgba(37,211,102,0.4);">
+                <i class="fab fa-whatsapp me-2"></i>Start WhatsApp Chat Now
+            </a>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8" data-aos="fade-up">
+                <div class="card-zyno" style="padding:40px;">
+                    {% if success %}
+                    <div style="text-align:center; padding:40px 0;">
+                        <div style="width:80px; height:80px; border-radius:50%; background:rgba(99,230,190,0.1); border:2px solid #63e6be; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
+                            <i class="fas fa-check" style="font-size:2rem; color:#63e6be;"></i>
+                        </div>
+                        <h3 style="color:#fff; font-weight:700; margin-bottom:12px;">Message Sent! 🎉</h3>
+                        <p style="color:var(--text-muted); margin-bottom:24px;">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+                        <a href="{% url 'core:index' %}" class="btn-primary-zyno btn text-white">Back to Home</a>
+                    </div>
+                    {% else %}
+                    <h4 style="color:#fff; font-weight:700; margin-bottom:8px; text-align:center;">
+                        <i class="fas fa-paper-plane me-2" style="color:var(--primary);"></i>Send Us a Message
+                    </h4>
+                    <p style="color:var(--text-muted); margin-bottom:32px; text-align:center;">
+                        Fill in the form below and choose how you'd like us to respond.
+                    </p>
+
+                    <form method="POST" action="{% url 'core:contact' %}">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" name="name" class="form-control" placeholder="John Silva" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" name="email" class="form-control" placeholder="john@example.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" name="phone" class="form-control" placeholder="+94 7XX XXX XXX" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Contact Me Via</label>
+                                <select name="contact_via" class="form-select">
+                                    <option value="email">📧 Email</option>
+                                    <option value="whatsapp">💬 WhatsApp</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Your Message *</label>
+                                <textarea name="message" class="form-control" rows="5"
+                                    placeholder="Tell us about your project or question..." required></textarea>
+                            </div>
+                            <div class="col-12 mt-2">
+                                <button type="submit" class="btn-primary-zyno btn text-white w-100" style="padding:14px; font-size:1rem;">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                                </button>
+                                <p style="color:var(--text-muted); font-size:0.8rem; text-align:center; margin-top:10px;">
+                                    If you chose WhatsApp, you'll be redirected to confirm. Otherwise, check your inbox.
+                                </p>
+                            </div>
+                        </div>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section-pad" style="background:var(--dark2); border-top:1px solid var(--border);">
+    <div class="container text-center" data-aos="zoom-in">
+        <h2 class="section-title">Prefer to <span>Call or Chat?</span></h2>
+        <p class="section-subtitle mx-auto">We're just one message away. Reach us anytime on WhatsApp.</p>
+        <a href="https://wa.me/94705514530?text=Hi%20ZynoveX!%20I%20want%20to%20discuss%20a%20project."
+           target="_blank"
+           class="btn text-white"
+           style="background:#25D366; border-radius:30px; padding:14px 36px; font-weight:700; font-size:1rem; text-decoration:none; display:inline-block; box-shadow:0 6px 20px rgba(37,211,102,0.4);">
+            <i class="fab fa-whatsapp me-2"></i>+94 705 514 530
+        </a>
+    </div>
+</section>
+{% endblock %}

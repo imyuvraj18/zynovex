@@ -1,0 +1,59 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ service.title }} - ZynoveX{% endblock %}
+{% block nav_service %}active{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container" data-aos="fade-up">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'core:index' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'core:service' %}">Services</a></li>
+                <li class="breadcrumb-item active">{{ service.title }}</li>
+            </ol>
+        </nav>
+        <div class="icon-box mx-auto mb-3" style="width:70px;height:70px;">
+            <i class="{{ service.icon }}" style="font-size:1.8rem;"></i>
+        </div>
+        <h1 class="section-title">{{ service.title }}</h1>
+        <p style="color:var(--text-muted); max-width:600px; margin:0 auto;">{{ service.short_description }}</p>
+    </div>
+</div>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8" data-aos="fade-right">
+                <div class="card-zyno" style="padding:40px;">
+                    <h3 style="color:#fff; font-weight:700; margin-bottom:20px;">Overview</h3>
+                    <div style="color:var(--text-muted); line-height:1.9; font-size:1rem;">{{ service.description|linebreaks }}</div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-left">
+                {% if service.features_list %}
+                <div class="card-zyno" style="margin-bottom:24px;">
+                    <h5 style="color:#fff; font-weight:700; margin-bottom:18px;"><i class="fas fa-list-check me-2" style="color:var(--primary);"></i>What's Included</h5>
+                    <ul style="list-style:none; padding:0;">
+                        {% for feature in service.features_list %}
+                        <li style="color:var(--text-muted); padding:8px 0; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px;">
+                            <i class="fas fa-check-circle" style="color:var(--primary); flex-shrink:0;"></i>{{ feature }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                <div class="card-zyno text-center">
+                    <h5 style="color:#fff; font-weight:700; margin-bottom:12px;">Interested?</h5>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">Let's discuss how we can help you with {{ service.title }}.</p>
+                    <a href="{% url 'core:package' %}" class="btn-primary-zyno btn text-white w-100 mb-3">View Plans & Pricing</a>
+                    <a href="{% url 'core:contact' %}" class="btn-outline-zyno btn w-100">Get a Free Quote</a>
+                    <div class="gradient-divider my-3"></div>
+                    <a href="https://wa.me/94705514530?text=Hi%20ZynoveX!%20I'm%20interested%20in%20{{ service.title|urlencode }}." target="_blank" class="btn text-white w-100" style="background:#25D366; border-radius:30px; font-weight:600; padding:10px;">
+                        <i class="fab fa-whatsapp me-2"></i>WhatsApp Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

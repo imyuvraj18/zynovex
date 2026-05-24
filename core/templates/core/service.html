@@ -1,0 +1,139 @@
+{% extends 'core/base.html' %}
+{% block title %}Our Services - ZynoveX{% endblock %}
+{% block nav_service %}active{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container" data-aos="fade-up">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'core:index' %}">Home</a></li>
+                <li class="breadcrumb-item active">Services</li>
+            </ol>
+        </nav>
+        <div class="section-badge">What We Offer</div>
+        <h1 class="section-title">Our <span>Services</span></h1>
+        <p style="color:var(--text-muted); max-width:600px; margin:0 auto; font-size:1.05rem;">
+            Full-stack digital solutions crafted to elevate your brand and grow your business online.
+        </p>
+    </div>
+</div>
+
+<section class="section-pad">
+    <div class="container">
+        {% if services %}
+            {% for svc in services %}
+            <div class="row align-items-center g-5 mb-5 pb-5 {% if not forloop.last %}border-bottom{% endif %}" style="border-color:var(--border) !important;" data-aos="fade-up">
+                <div class="col-lg-6 {% if forloop.counter|divisibleby:2 %}order-lg-2{% endif %}">
+                    <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:20px; padding:50px; display:flex; align-items:center; justify-content:center; min-height:280px;">
+                        <div class="text-center">
+                            <i class="{{ svc.icon }}" style="font-size:5rem; color:var(--primary); opacity:0.8;"></i>
+                            <div style="color:#fff; font-weight:700; font-size:1.2rem; margin-top:20px;">{{ svc.title }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 {% if forloop.counter|divisibleby:2 %}order-lg-1{% endif %}">
+                    <div class="icon-box"><i class="{{ svc.icon }}"></i></div>
+                    <h3 style="color:#fff; font-weight:700; margin-bottom:14px;">{{ svc.title }}</h3>
+                    <p style="color:var(--text-muted); line-height:1.8; margin-bottom:20px;">{{ svc.description }}</p>
+                    {% if svc.features_list %}
+                    <ul style="list-style:none; padding:0; margin-bottom:24px;">
+                        {% for feature in svc.features_list %}
+                        <li style="color:var(--text-muted); padding:6px 0; display:flex; align-items:center; gap:10px;">
+                            <i class="fas fa-check-circle" style="color:var(--primary);"></i>{{ feature }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{% url 'core:service_detail' svc.slug %}" class="btn-primary-zyno btn text-white">Read Full Details</a>
+                        <a href="{% url 'core:package' %}" class="btn-outline-zyno btn">View Plans</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <!-- Default services display -->
+        {% for item in "123456" %}
+        <div class="row align-items-center g-5 mb-5 pb-5 {% if not forloop.last %}border-bottom{% endif %}" style="border-color:var(--border) !important;" data-aos="fade-up">
+            <div class="col-lg-6 {% if forloop.counter|divisibleby:2 %}order-lg-2{% endif %}">
+                <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:20px; padding:50px; display:flex; align-items:center; justify-content:center; min-height:280px;">
+                    <div class="text-center">
+                        {% if forloop.counter == 1 %}<i class="fas fa-laptop-code" style="font-size:5rem; color:var(--primary); opacity:0.8;"></i><div style="color:#fff; font-weight:700; font-size:1.2rem; margin-top:20px;">Web Development</div>
+                        {% elif forloop.counter == 2 %}<i class="fas fa-paint-brush" style="font-size:5rem; color:var(--secondary); opacity:0.8;"></i><div style="color:#fff; font-weight:700; font-size:1.2rem; margin-top:20px;">UI/UX Design</div>
+                        {% elif forloop.counter == 3 %}<i class="fas fa-shopping-cart" style="font-size:5rem; color:#63e6be; opacity:0.8;"></i><div style="color:#fff; font-weight:700; font-size:1.2rem; margin-top:20px;">E-Commerce</div>
+                        {% elif forloop.counter == 4 %}<i class="fas fa-mobile-alt" style="font-size:5rem; color:#ffd43b; opacity:0.8;"></i><div style="color:#fff; font-weight:700; font-size:1.2rem; margin-top:20px;">Responsive Design</div>
+                        {% elif forloop.counter == 5 %}<i class="fas fa-search" style="font-size:5rem; color:var(--primary); opacity:0.8;"></i><div style="color:#fff; font-weight:700; font-size:1.2rem; margin-top:20px;">SEO Optimization</div>
+                        {% else %}<i class="fas fa-headset" style="font-size:5rem; color:var(--secondary); opacity:0.8;"></i><div style="color:#fff; font-weight:700; font-size:1.2rem; margin-top:20px;">Ongoing Support</div>{% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 {% if forloop.counter|divisibleby:2 %}order-lg-1{% endif %}">
+                {% if forloop.counter == 1 %}
+                <div class="icon-box"><i class="fas fa-laptop-code"></i></div>
+                <h3 style="color:#fff; font-weight:700; margin-bottom:14px;">Custom Web Development</h3>
+                <p style="color:var(--text-muted); line-height:1.8; margin-bottom:20px;">We build powerful, scalable websites and web applications using the latest technologies. From simple landing pages to complex enterprise systems, we deliver solutions that perform.</p>
+                <ul style="list-style:none; padding:0; margin-bottom:24px;">
+                    {% for f in "1234" %}<li style="color:var(--text-muted); padding:6px 0; display:flex; align-items:center; gap:10px;"><i class="fas fa-check-circle" style="color:var(--primary);"></i>{% if forloop.counter == 1 %}Django, React, Vue.js development{% elif forloop.counter == 2 %}RESTful API development{% elif forloop.counter == 3 %}Database design & optimization{% else %}Cloud deployment & DevOps{% endif %}</li>{% endfor %}
+                </ul>
+                {% elif forloop.counter == 2 %}
+                <div class="icon-box"><i class="fas fa-paint-brush"></i></div>
+                <h3 style="color:#fff; font-weight:700; margin-bottom:14px;">UI/UX Design</h3>
+                <p style="color:var(--text-muted); line-height:1.8; margin-bottom:20px;">Beautiful, intuitive interfaces that delight users and drive conversions. We research, prototype, and craft designs that tell your brand story and guide users seamlessly.</p>
+                <ul style="list-style:none; padding:0; margin-bottom:24px;">
+                    {% for f in "1234" %}<li style="color:var(--text-muted); padding:6px 0; display:flex; align-items:center; gap:10px;"><i class="fas fa-check-circle" style="color:var(--primary);"></i>{% if forloop.counter == 1 %}Wireframing & prototyping{% elif forloop.counter == 2 %}Brand identity & style guides{% elif forloop.counter == 3 %}User research & testing{% else %}Figma & Adobe XD designs{% endif %}</li>{% endfor %}
+                </ul>
+                {% elif forloop.counter == 3 %}
+                <div class="icon-box"><i class="fas fa-shopping-cart"></i></div>
+                <h3 style="color:#fff; font-weight:700; margin-bottom:14px;">E-Commerce Solutions</h3>
+                <p style="color:var(--text-muted); line-height:1.8; margin-bottom:20px;">Launch and scale your online store with confidence. We build feature-rich e-commerce platforms with secure payments, inventory management, and analytics.</p>
+                <ul style="list-style:none; padding:0; margin-bottom:24px;">
+                    {% for f in "1234" %}<li style="color:var(--text-muted); padding:6px 0; display:flex; align-items:center; gap:10px;"><i class="fas fa-check-circle" style="color:var(--primary);"></i>{% if forloop.counter == 1 %}Secure payment gateways{% elif forloop.counter == 2 %}Product & inventory management{% elif forloop.counter == 3 %}Order tracking & notifications{% else %}Analytics & reporting dashboard{% endif %}</li>{% endfor %}
+                </ul>
+                {% elif forloop.counter == 4 %}
+                <div class="icon-box"><i class="fas fa-mobile-alt"></i></div>
+                <h3 style="color:#fff; font-weight:700; margin-bottom:14px;">Responsive Design</h3>
+                <p style="color:var(--text-muted); line-height:1.8; margin-bottom:20px;">Your website needs to look perfect on every device. We design and develop fully responsive layouts that adapt beautifully to phones, tablets, laptops, and large displays.</p>
+                <ul style="list-style:none; padding:0; margin-bottom:24px;">
+                    {% for f in "1234" %}<li style="color:var(--text-muted); padding:6px 0; display:flex; align-items:center; gap:10px;"><i class="fas fa-check-circle" style="color:var(--primary);"></i>{% if forloop.counter == 1 %}Mobile-first approach{% elif forloop.counter == 2 %}Cross-browser compatibility{% elif forloop.counter == 3 %}Fast load times on all devices{% else %}Touch-friendly interactions{% endif %}</li>{% endfor %}
+                </ul>
+                {% elif forloop.counter == 5 %}
+                <div class="icon-box"><i class="fas fa-search"></i></div>
+                <h3 style="color:#fff; font-weight:700; margin-bottom:14px;">SEO Optimization</h3>
+                <p style="color:var(--text-muted); line-height:1.8; margin-bottom:20px;">Get found by the right people at the right time. Our SEO strategies improve your search rankings, drive organic traffic, and help grow your business sustainably.</p>
+                <ul style="list-style:none; padding:0; margin-bottom:24px;">
+                    {% for f in "1234" %}<li style="color:var(--text-muted); padding:6px 0; display:flex; align-items:center; gap:10px;"><i class="fas fa-check-circle" style="color:var(--primary);"></i>{% if forloop.counter == 1 %}Keyword research & strategy{% elif forloop.counter == 2 %}On-page & technical SEO{% elif forloop.counter == 3 %}Performance optimization{% else %}Monthly reports & insights{% endif %}</li>{% endfor %}
+                </ul>
+                {% else %}
+                <div class="icon-box"><i class="fas fa-headset"></i></div>
+                <h3 style="color:#fff; font-weight:700; margin-bottom:14px;">Ongoing Support & Maintenance</h3>
+                <p style="color:var(--text-muted); line-height:1.8; margin-bottom:20px;">We don't disappear after launch. Our dedicated support team keeps your website secure, updated, and performing at its best around the clock.</p>
+                <ul style="list-style:none; padding:0; margin-bottom:24px;">
+                    {% for f in "1234" %}<li style="color:var(--text-muted); padding:6px 0; display:flex; align-items:center; gap:10px;"><i class="fas fa-check-circle" style="color:var(--primary);"></i>{% if forloop.counter == 1 %}24/7 monitoring & uptime alerts{% elif forloop.counter == 2 %}Security patches & updates{% elif forloop.counter == 3 %}Performance tuning{% else %}Content updates & changes{% endif %}</li>{% endfor %}
+                </ul>
+                {% endif %}
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{% url 'core:package' %}" class="btn-primary-zyno btn text-white">View Plans & Pricing</a>
+                    <a href="{% url 'core:contact' %}" class="btn-outline-zyno btn">Get a Quote</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section-pad" style="background:var(--dark2); border-top:1px solid var(--border);">
+    <div class="container text-center" data-aos="zoom-in">
+        <h2 class="section-title">Not sure which service <span>you need?</span></h2>
+        <p class="section-subtitle mx-auto">Let's have a quick chat and figure out the best plan for your goals.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <a href="https://wa.me/94705514530?text=Hi%20ZynoveX!%20I%20want%20to%20know%20more%20about%20your%20services." class="btn text-white" target="_blank" style="background:#25D366; border-radius:30px; padding:12px 30px; font-weight:600;">
+                <i class="fab fa-whatsapp me-2"></i>Chat on WhatsApp
+            </a>
+            <a href="{% url 'core:contact' %}" class="btn-outline-zyno btn">Send a Message</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

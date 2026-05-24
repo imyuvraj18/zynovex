@@ -1,0 +1,95 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ member.name }} - ZynoveX Team{% endblock %}
+{% block nav_team %}active{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container" data-aos="fade-up">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'core:index' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'core:team' %}">Team</a></li>
+                <li class="breadcrumb-item active">{{ member.name }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="row g-5 justify-content-center">
+            <div class="col-lg-4 col-md-6" data-aos="fade-right">
+                <div class="card-zyno text-center" style="position:sticky; top:100px;">
+                    <div style="width:140px; height:140px; border-radius:50%; margin:0 auto 20px; overflow:hidden; border:4px solid var(--primary); background:linear-gradient(135deg,rgba(108,99,255,0.2),rgba(255,101,132,0.1)); display:flex; align-items:center; justify-content:center;">
+                        {% if member.image %}
+                        <img src="{{ member.image.url }}" alt="{{ member.name }}" style="width:100%;height:100%;object-fit:cover;">
+                        {% else %}
+                        <i class="fas fa-user" style="font-size:4rem; color:var(--primary);"></i>
+                        {% endif %}
+                    </div>
+                    <h3 style="color:#fff; font-weight:700; margin-bottom:6px;">{{ member.name }}</h3>
+                    <div class="tag" style="margin-bottom:20px;">{{ member.role }}</div>
+                    <div class="gradient-divider"></div>
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+                        {% if member.linkedin %}
+                        <a href="{{ member.linkedin }}" target="_blank" class="footer-social d-inline-flex" style="width:42px;height:42px;background:rgba(108,99,255,0.1);border:1px solid var(--border);border-radius:50%;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='var(--primary)';this.style.color='#fff';" onmouseout="this.style.background='rgba(108,99,255,0.1)';this.style.color='var(--text-muted)';">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        {% endif %}
+                        {% if member.twitter %}
+                        <a href="{{ member.twitter }}" target="_blank" style="width:42px;height:42px;background:rgba(108,99,255,0.1);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;" onmouseover="this.style.background='#1da1f2';this.style.color='#fff';" onmouseout="this.style.background='rgba(108,99,255,0.1)';this.style.color='var(--text-muted)';">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        {% endif %}
+                        {% if member.github %}
+                        <a href="{{ member.github }}" target="_blank" style="width:42px;height:42px;background:rgba(108,99,255,0.1);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;" onmouseover="this.style.background='#333';this.style.color='#fff';" onmouseout="this.style.background='rgba(108,99,255,0.1)';this.style.color='var(--text-muted)';">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                    <div class="mt-4">
+                        <a href="{% url 'core:contact' %}" class="btn-primary-zyno btn text-white w-100">Work With Us</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8" data-aos="fade-left">
+                <div class="card-zyno" style="padding:40px; margin-bottom:24px;">
+                    <h4 style="color:#fff; font-weight:700; margin-bottom:20px;"><i class="fas fa-user-circle me-2" style="color:var(--primary);"></i>About {{ member.name }}</h4>
+                    <div style="color:var(--text-muted); line-height:1.9; font-size:1.05rem;">
+                        {{ member.bio|linebreaks }}
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-sm-4">
+                        <div class="card-zyno text-center" style="padding:20px;">
+                            <i class="fas fa-briefcase" style="font-size:1.5rem; color:var(--primary); margin-bottom:10px;"></i>
+                            <div style="color:#fff; font-weight:700; font-size:1.3rem;">{{ member.role }}</div>
+                            <div style="color:var(--text-muted); font-size:0.8rem;">Position</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="card-zyno text-center" style="padding:20px;">
+                            <i class="fas fa-rocket" style="font-size:1.5rem; color:var(--secondary); margin-bottom:10px;"></i>
+                            <div style="color:#fff; font-weight:700; font-size:1.3rem;">ZynoveX</div>
+                            <div style="color:var(--text-muted); font-size:0.8rem;">Company</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="card-zyno text-center" style="padding:20px;">
+                            <i class="fas fa-map-marker-alt" style="font-size:1.5rem; color:#63e6be; margin-bottom:10px;"></i>
+                            <div style="color:#fff; font-weight:700; font-size:1.3rem;">Sri Lanka</div>
+                            <div style="color:var(--text-muted); font-size:0.8rem;">Location</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{% url 'core:team' %}" class="btn-outline-zyno btn"><i class="fas fa-arrow-left me-2"></i>Back to Team</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

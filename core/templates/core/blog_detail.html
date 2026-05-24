@@ -1,0 +1,81 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ blog.title }} - ZynoveX Blog{% endblock %}
+{% block nav_blog %}active{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container" data-aos="fade-up">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'core:index' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'core:blog' %}">Blog</a></li>
+                <li class="breadcrumb-item active">{{ blog.title|truncatewords:6 }}</li>
+            </ol>
+        </nav>
+        <div class="tag mb-3">Web Dev</div>
+        <h1 class="section-title" style="max-width:800px; margin:0 auto 16px;">{{ blog.title }}</h1>
+        <p style="color:var(--text-muted);"><i class="fas fa-calendar me-2"></i>{{ blog.created_at|date:"F d, Y" }}</p>
+    </div>
+</div>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="row g-5 justify-content-center">
+            <!-- Main content -->
+            <div class="col-lg-8" data-aos="fade-up">
+                {% if blog.image %}
+                <img src="{{ blog.image.url }}" alt="{{ blog.title }}" style="width:100%; border-radius:16px; margin-bottom:36px; max-height:450px; object-fit:cover;">
+                {% endif %}
+
+                <div class="card-zyno" style="padding:40px;">
+                    <div style="color:var(--text-muted); line-height:1.9; font-size:1.05rem;">
+                        {{ blog.content|linebreaks }}
+                    </div>
+                </div>
+
+                <!-- Share -->
+                <div class="card-zyno mt-4" style="padding:24px;">
+                    <div class="d-flex align-items-center flex-wrap gap-3">
+                        <span style="color:var(--text-muted); font-weight:500;">Share this post:</span>
+                        <a href="https://wa.me/?text={{ blog.title|urlencode }}%20-%20Read%20on%20ZynoveX" target="_blank" class="btn text-white" style="background:#25D366; border-radius:20px; padding:6px 16px; font-size:0.85rem;"><i class="fab fa-whatsapp me-1"></i>WhatsApp</a>
+                        <a href="https://twitter.com/intent/tweet?text={{ blog.title|urlencode }}" target="_blank" class="btn text-white" style="background:#1da1f2; border-radius:20px; padding:6px 16px; font-size:0.85rem;"><i class="fab fa-twitter me-1"></i>Twitter</a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" class="btn text-white" style="background:#1877f2; border-radius:20px; padding:6px 16px; font-size:0.85rem;"><i class="fab fa-facebook me-1"></i>Facebook</a>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{% url 'core:blog' %}" class="btn-outline-zyno btn"><i class="fas fa-arrow-left me-2"></i>Back to Blog</a>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4" data-aos="fade-left">
+                {% if recent %}
+                <div class="card-zyno" style="margin-bottom:24px;">
+                    <h5 style="color:#fff; font-weight:700; margin-bottom:20px;"><i class="fas fa-fire me-2" style="color:var(--primary);"></i>Recent Posts</h5>
+                    {% for post in recent %}
+                    <a href="{% url 'core:blog_detail' post.slug %}" style="text-decoration:none; display:flex; gap:14px; margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--border);">
+                        <div style="width:70px; height:55px; border-radius:8px; overflow:hidden; flex-shrink:0; background:rgba(108,99,255,0.1); display:flex; align-items:center; justify-content:center;">
+                            {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" style="width:100%;height:100%;object-fit:cover;">
+                            {% else %}<i class="fas fa-blog" style="color:var(--primary);"></i>{% endif %}
+                        </div>
+                        <div>
+                            <div style="color:#fff; font-size:0.875rem; font-weight:500; line-height:1.4; margin-bottom:4px;">{{ post.title|truncatewords:8 }}</div>
+                            <div style="color:var(--text-muted); font-size:0.8rem;">{{ post.created_at|date:"M d, Y" }}</div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="card-zyno text-center">
+                    <h5 style="color:#fff; font-weight:700; margin-bottom:12px;">Got a Project?</h5>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">Let's work together to build something amazing.</p>
+                    <a href="{% url 'core:contact' %}" class="btn-primary-zyno btn text-white w-100 mb-3">Contact Us</a>
+                    <a href="https://wa.me/94705514530" target="_blank" class="btn text-white w-100" style="background:#25D366; border-radius:30px; font-weight:600; padding:10px; border:none;"><i class="fab fa-whatsapp me-2"></i>WhatsApp Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

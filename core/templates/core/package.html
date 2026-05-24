@@ -1,0 +1,192 @@
+{% extends 'core/base.html' %}
+{% block title %}Packages & Pricing - ZynoveX{% endblock %}
+{% block nav_package %}active{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container" data-aos="fade-up">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'core:index' %}">Home</a></li>
+                <li class="breadcrumb-item active">Packages</li>
+            </ol>
+        </nav>
+        <div class="section-badge">Transparent Pricing</div>
+        <h1 class="section-title">Plans & <span>Packages</span></h1>
+        <p style="color:var(--text-muted); max-width:600px; margin:0 auto;">
+            No hidden fees. Pick the plan that fits your needs and budget.
+        </p>
+    </div>
+</div>
+
+<!-- PRICING SECTION -->
+<section class="section-pad">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+
+            <!-- BASIC -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                <div class="card-zyno h-100" style="position:relative;">
+                    <div class="tag mb-3">Starter</div>
+                    <h3 style="color:#fff; font-weight:800; margin-bottom:4px;">Basic Website</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">Perfect for personal brands and small businesses getting started online.</p>
+                    <div style="margin-bottom:24px;">
+                        <span style="font-size:2.8rem; font-weight:800; color:#fff;">LKR 25,000</span>
+                        <span style="color:var(--text-muted); font-size:0.9rem;"> / project</span>
+                    </div>
+                    <div class="gradient-divider"></div>
+                    <ul style="list-style:none; padding:0; margin:20px 0 28px;">
+                        {% for feat in "12345678" %}
+                        <li style="padding:8px 0; display:flex; align-items:center; gap:10px; color:var(--text-muted); font-size:0.9rem; border-bottom:1px solid rgba(255,255,255,0.05);">
+                            <i class="fas fa-check-circle" style="color:#63e6be; flex-shrink:0;"></i>
+                            {% if forloop.counter == 1 %}Up to 5 pages
+                            {% elif forloop.counter == 2 %}Responsive design (mobile, tablet, desktop)
+                            {% elif forloop.counter == 3 %}Contact form with email notifications
+                            {% elif forloop.counter == 4 %}Basic SEO setup
+                            {% elif forloop.counter == 5 %}Social media links
+                            {% elif forloop.counter == 6 %}WhatsApp chat button
+                            {% elif forloop.counter == 7 %}1 month free support
+                            {% else %}Delivery in 7–10 days{% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    <a href="https://wa.me/94705514530?text=Hi%20ZynoveX!%20I'm%20interested%20in%20the%20Basic%20Website%20package." target="_blank" class="btn-outline-zyno btn w-100">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+
+            <!-- INTERMEDIATE (Featured) -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-zyno h-100" style="position:relative; border-color:var(--primary); box-shadow: 0 0 40px rgba(108,99,255,0.25);">
+                    <!-- Popular badge -->
+                    <div style="position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--gradient); color:#fff; border-radius:20px; padding:5px 18px; font-size:0.8rem; font-weight:700; white-space:nowrap;">
+                        ⭐ Most Popular
+                    </div>
+                    <div class="tag mb-3" style="background:rgba(108,99,255,0.2); color:var(--primary);">Professional</div>
+                    <h3 style="color:#fff; font-weight:800; margin-bottom:4px;">Intermediate Website</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">Ideal for growing businesses that need more features and functionality.</p>
+                    <div style="margin-bottom:24px;">
+                        <span style="font-size:2.8rem; font-weight:800; color:#fff;">LKR 55,000</span>
+                        <span style="color:var(--text-muted); font-size:0.9rem;"> / project</span>
+                    </div>
+                    <div class="gradient-divider"></div>
+                    <ul style="list-style:none; padding:0; margin:20px 0 28px;">
+                        {% for feat in "12345678910" %}
+                        <li style="padding:8px 0; display:flex; align-items:center; gap:10px; color:var(--text-muted); font-size:0.9rem; border-bottom:1px solid rgba(255,255,255,0.05);">
+                            <i class="fas fa-check-circle" style="color:var(--primary); flex-shrink:0;"></i>
+                            {% if forloop.counter == 1 %}Up to 15 pages
+                            {% elif forloop.counter == 2 %}Fully responsive & optimized
+                            {% elif forloop.counter == 3 %}Blog / News section
+                            {% elif forloop.counter == 4 %}Admin dashboard
+                            {% elif forloop.counter == 5 %}Email & WhatsApp integration
+                            {% elif forloop.counter == 6 %}Advanced SEO
+                            {% elif forloop.counter == 7 %}Google Analytics setup
+                            {% elif forloop.counter == 8 %}Booking / contact system
+                            {% elif forloop.counter == 9 %}3 months free support
+                            {% else %}Delivery in 14–21 days{% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    <a href="https://wa.me/94705514530?text=Hi%20ZynoveX!%20I'm%20interested%20in%20the%20Intermediate%20Website%20package." target="_blank" class="btn-primary-zyno btn text-white w-100">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+
+            <!-- PREMIUM -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-zyno h-100" style="position:relative; border-color:rgba(255,101,132,0.4);">
+                    <div class="tag mb-3" style="background:rgba(255,101,132,0.15); color:var(--secondary);">Enterprise</div>
+                    <h3 style="color:#fff; font-weight:800; margin-bottom:4px;">Premium Website</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">Full-featured solution for businesses that demand the best in every aspect.</p>
+                    <div style="margin-bottom:24px;">
+                        <span style="font-size:2.8rem; font-weight:800; color:#fff;">LKR 100,000+</span>
+                        <span style="color:var(--text-muted); font-size:0.9rem;"> / project</span>
+                    </div>
+                    <div style="height:2px; background:linear-gradient(90deg, var(--secondary), #ff9a3c); border-radius:2px; margin:20px 0;"></div>
+                    <ul style="list-style:none; padding:0; margin:20px 0 28px;">
+                        {% for feat in "1234567891011" %}
+                        <li style="padding:8px 0; display:flex; align-items:center; gap:10px; color:var(--text-muted); font-size:0.9rem; border-bottom:1px solid rgba(255,255,255,0.05);">
+                            <i class="fas fa-check-circle" style="color:var(--secondary); flex-shrink:0;"></i>
+                            {% if forloop.counter == 1 %}Unlimited pages
+                            {% elif forloop.counter == 2 %}Custom UI/UX design from scratch
+                            {% elif forloop.counter == 3 %}E-commerce with payment gateway
+                            {% elif forloop.counter == 4 %}Full CMS & admin control
+                            {% elif forloop.counter == 5 %}Custom features & integrations
+                            {% elif forloop.counter == 6 %}Multi-language support
+                            {% elif forloop.counter == 7 %}Advanced analytics dashboard
+                            {% elif forloop.counter == 8 %}Email marketing integration
+                            {% elif forloop.counter == 9 %}Priority 24/7 support
+                            {% elif forloop.counter == 10 %}6 months free support
+                            {% else %}Delivery timeline: custom{% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    <a href="https://wa.me/94705514530?text=Hi%20ZynoveX!%20I'm%20interested%20in%20the%20Premium%20Website%20package." target="_blank" class="btn text-white w-100" style="background:linear-gradient(135deg,var(--secondary),#ff9a3c); border:none; border-radius:30px; padding:12px; font-weight:600;">
+                        Get a Custom Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Note -->
+        <p class="text-center mt-5" style="color:var(--text-muted); font-size:0.9rem;">
+            <i class="fas fa-info-circle me-2" style="color:var(--primary);"></i>
+            All prices are in Sri Lankan Rupees. Hosting & domain costs are separate. Contact us for custom requirements.
+        </p>
+    </div>
+</section>
+
+<!-- ADD-ONS -->
+<section class="section-pad" style="background:var(--dark2); border-top:1px solid var(--border);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <div class="section-badge">Extras</div>
+            <h2 class="section-title">Add-On <span>Services</span></h2>
+            <p class="section-subtitle">Enhance any package with these additional services</p>
+        </div>
+        <div class="row g-4">
+            {% for addon in "1234" %}
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+                <div class="card-zyno text-center">
+                    {% if forloop.counter == 1 %}
+                    <i class="fas fa-shield-alt" style="font-size:2rem; color:var(--primary); margin-bottom:14px;"></i>
+                    <h6 style="color:#fff; font-weight:600;">SSL + Security</h6>
+                    <p style="color:var(--text-muted); font-size:0.85rem;">HTTPS, firewall, malware scanning</p>
+                    <div style="color:#fff; font-weight:700; margin-top:10px;">LKR 5,000</div>
+                    {% elif forloop.counter == 2 %}
+                    <i class="fas fa-bullhorn" style="font-size:2rem; color:var(--secondary); margin-bottom:14px;"></i>
+                    <h6 style="color:#fff; font-weight:600;">Social Media Setup</h6>
+                    <p style="color:var(--text-muted); font-size:0.85rem;">Profile setup & branding on 3 platforms</p>
+                    <div style="color:#fff; font-weight:700; margin-top:10px;">LKR 8,000</div>
+                    {% elif forloop.counter == 3 %}
+                    <i class="fas fa-envelope-open-text" style="font-size:2rem; color:#63e6be; margin-bottom:14px;"></i>
+                    <h6 style="color:#fff; font-weight:600;">Business Email</h6>
+                    <p style="color:var(--text-muted); font-size:0.85rem;">Custom @yourdomain.com email setup</p>
+                    <div style="color:#fff; font-weight:700; margin-top:10px;">LKR 4,000</div>
+                    {% else %}
+                    <i class="fas fa-chart-line" style="font-size:2rem; color:#ffd43b; margin-bottom:14px;"></i>
+                    <h6 style="color:#fff; font-weight:600;">Monthly Maintenance</h6>
+                    <p style="color:var(--text-muted); font-size:0.85rem;">Updates, backups, performance tuning</p>
+                    <div style="color:#fff; font-weight:700; margin-top:10px;">LKR 6,000 / mo</div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- BOOK CTA -->
+<section class="section-pad" style="background:linear-gradient(135deg,rgba(108,99,255,0.12) 0%,rgba(255,101,132,0.08) 100%); border-top:1px solid var(--border);">
+    <div class="container text-center" data-aos="zoom-in">
+        <h2 class="section-title">Ready to <span>Get Started?</span></h2>
+        <p class="section-subtitle mx-auto">Book your free consultation today and let's build something amazing together.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <a href="{% url 'core:index' %}#booking" class="btn-primary-zyno btn text-white"><i class="fas fa-calendar-check me-2"></i>Book Free Consultation</a>
+            <a href="https://wa.me/94705514530?text=Hi%20ZynoveX!%20I%20want%20to%20discuss%20a%20package." target="_blank" class="btn text-white" style="background:#25D366; border-radius:30px; padding:12px 30px; font-weight:600;"><i class="fab fa-whatsapp me-2"></i>WhatsApp Us</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
